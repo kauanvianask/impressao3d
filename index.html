@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080f1c">
+    <title>3D Factory | Desafio da Impressão 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-grid"></div>
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">3D</div>
+            <div>
+                <h2>3D FACTORY</h2>
+                <span>ACADEMIA INDUSTRIAL</span>
+            </div>
+        </div>
+
+        <div class="header-tag">
+            <span class="online-dot"></span>
+            SISTEMA ATIVO
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- TELA INICIAL -->
+        <section id="startScreen" class="screen active">
+
+            <div class="hero">
+
+                <div class="hero-content">
+                    <div class="eyebrow">
+                        <span>●</span> SIMULADOR INDUSTRIAL
+                    </div>
+
+                    <h1>
+                        O FUTURO<br>
+                        É IMPRESSO<span class="highlight">.</span>
+                    </h1>
+
+                    <p>
+                        Entre no universo da impressão 3D.
+                        Aprenda como objetos são criados camada por camada
+                        e torne-se um especialista em fabricação digital.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <button class="primary-btn" onclick="startGame()">
+                            INICIAR MISSÃO <span>→</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-info">
+                        <div>
+                            <strong>03</strong>
+                            <span>FASES</span>
+                        </div>
+                        <div>
+                            <strong>09</strong>
+                            <span>DESAFIOS</span>
+                        </div>
+                        <div>
+                            <strong>1000</strong>
+                            <span>PONTOS MÁX.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="visual-glow"></div>
+
+                    <div class="printer">
+                        <div class="printer-top">
+                            <div class="printer-bar"></div>
+                        </div>
+
+                        <div class="printer-frame">
+                            <div class="printer-rail"></div>
+
+                            <div class="extruder">
+                                <div class="extruder-head"></div>
+                                <div class="extruder-nozzle"></div>
+                            </div>
+
+                            <div class="printed-object">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+
+                            <div class="printer-base"></div>
+                        </div>
+
+                        <div class="printer-bottom"></div>
+                    </div>
+
+                    <div class="floating-card card-one">
+                        <span>TECNOLOGIA</span>
+                        <strong>3D PRINTING</strong>
+                    </div>
+
+                    <div class="floating-card card-two">
+                        <span>PRECISÃO</span>
+                        <strong>0.1 MM</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="how-section">
+                <div class="section-heading">
+                    <span>01 / COMO FUNCIONA</span>
+                    <h2>Conheça o processo</h2>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <div class="step-icon">💻</div>
+                        <h3>Modelagem</h3>
+                        <p>O objeto é criado digitalmente em um programa 3D.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <div class="step-icon">⚙️</div>
+                        <h3>Preparação</h3>
+                        <p>O modelo é dividido em camadas para a impressão.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <div class="step-icon">🖨️</div>
+                        <h3>Impressão</h3>
+                        <p>A máquina constrói o objeto camada por camada.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TELA DO JOGO -->
+        <section id="gameScreen" class="screen">
+
+            <div class="game-top">
+                <button class="back-btn" onclick="backHome()">← Sair</button>
+
+                <div class="score-display">
+                    <span>★</span>
+                    <strong id="score">0</strong> PONTOS
+                </div>
+            </div>
+
+            <div class="progress-area">
+                <div class="progress-info">
+                    <span id="phaseLabel">FASE 01</span>
+                    <span id="questionCounter">01 / 09</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+            </div>
+
+            <div class="game-card">
+
+                <div class="question-category" id="category">
+                    FUNDAMENTOS
+                </div>
+
+                <h2 id="question">
+                    Carregando desafio...
+                </h2>
+
+                <p class="question-description" id="description">
+                    Escolha a alternativa correta.
+                </p>
+
+                <div class="options" id="options"></div>
+
+                <div id="feedback" class="feedback"></div>
+
+                <button id="nextBtn" class="primary-btn next-btn" onclick="nextQuestion()" disabled>
+                    PRÓXIMO DESAFIO →
+                </button>
+
+            </div>
+
+            <div class="game-footer">
+                <span>3D FACTORY</span>
+                <span>APRENDA • EXPERIMENTE • EVOLUA</span>
+            </div>
+
+        </section>
+
+        <!-- TELA FINAL -->
+        <section id="resultScreen" class="screen">
+
+            <div class="result-card">
+
+                <div class="trophy">🏆</div>
+
+                <div class="eyebrow">MISSÃO CONCLUÍDA</div>
+
+                <h1>VOCÊ CONSEGUIU<span class="highlight">!</span></h1>
+
+                <p>
+                    Você concluiu os desafios da impressão 3D
+                    e avançou no conhecimento industrial.
+                </p>
+
+                <div class="final-score">
+                    <span>SUA PONTUAÇÃO</span>
+                    <strong id="finalScore">0</strong>
+                    <small> PONTOS</small>
+                </div>
+
+                <div class="result-stats">
+                    <div>
+                        <strong id="correctAnswers">0</strong>
+                        <span>ACERTOS</span>
+                    </div>
+
+                    <div>
+                        <strong id="wrongAnswers">0</strong>
+                        <span>ERROS</span>
+                    </div>
+
+                    <div>
+                        <strong id="accuracy">0%</strong>
+                        <span>PRECISÃO</span>
+                    </div>
+                </div>
+
+                <h3 id="resultMessage">Excelente trabalho!</h3>
+
+                <button class="primary-btn" onclick="restartGame()">
+                    JOGAR NOVAMENTE ↻
+                </button>
+
+                <button class="secondary-btn" onclick="backHome()">
+                    VOLTAR AO INÍCIO
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>3D FACTORY © 2026 — EDUCAÇÃO E TECNOLOGIA INDUSTRIAL</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
